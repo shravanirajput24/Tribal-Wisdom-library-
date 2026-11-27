@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#244b38">
+<title>The Hidden Library of Tribal Wisdom</title>
+<style>
+:root{--forest:#244b38;--leaf:#547b50;--cream:#f7f0df;--paper:#fffaf0;--ink:#26352a;--gold:#c99a45;--muted:#6d756b;--line:#e5d9bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+header{padding:34px 18px 28px;text-align:center;color:#fffaf0;background:linear-gradient(135deg,#1e3c2c,#416947);border-bottom:5px solid var(--gold)}
+.kicker{font:700 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#e9d6a8}
+h1{font-size:clamp(29px,6vw,48px);margin:10px 0 8px;font-weight:600}
+header p{max-width:680px;margin:0 auto;color:#f2ead7;font:15px/1.6 Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:26px 18px 60px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:20px 0 15px}
+h2{color:var(--forest);font-size:27px;margin:0 0 5px}
+.sub{font:14px/1.5 Arial,sans-serif;color:var(--muted);margin:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+input{flex:1;min-width:220px;padding:13px 15px;border:1px solid #cbbd9e;border-radius:12px;background:#fffdf7;font:15px Arial,sans-serif}
+button{cursor:pointer}
+.filter-note{font:12px Arial,sans-serif;color:var(--muted);align-self:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
+.flip-card{height:355px;perspective:1100px;outline:none}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .75s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:0 7px 18px #3a422019}
+.front{display:flex;flex-direction:column}
+.plant-art{height:205px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#f3e9c9,#dce4cf 72%,#c9d7be)}
+.plant-art:before,.plant-art:after{content:"";position:absolute;width:125px;height:65px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#426d43,#8aa66b);opacity:.8;transform:rotate(-35deg)}
+.plant-art:before{left:20px;top:48px}
+.plant-art:after{right:18px;bottom:38px;transform:rotate(145deg)}
+.plant-symbol{z-index:1;font-size:82px;filter:drop-shadow(0 5px 4px #26352a33)}
+.plant-number{position:absolute;top:13px;left:14px;background:#fffaf0dd;color:var(--forest);padding:6px 10px;border-radius:20px;font:700 11px Arial,sans-serif;letter-spacing:1px}
+.front-info{padding:17px 18px;display:flex;flex-direction:column;flex:1}
+.front-info h3{font-size:23px;color:var(--forest);margin:0 0 6px}
+.latin{font:italic 13px Arial,sans-serif;color:var(--muted)}
+.tap{margin-top:auto;padding-top:12px;font:700 11px Arial,sans-serif;letter-spacing:1.4px;color:#98702d;text-transform:uppercase}
+.back{transform:rotateY(180deg);padding:19px;display:flex;flex-direction:column;gap:9px}
+.back h3{margin:0;color:var(--forest);font-size:21px}
+.back .latin{margin-top:-5px}
+.tag{display:inline-block;align-self:flex-start;background:#e7eddc;color:#36573b;padding:5px 9px;border-radius:20px;font:700 10px Arial,sans-serif;letter-spacing:.5px}
+.back p{font:13px/1.48 Arial,sans-serif;margin:0}
+.back strong{color:#35563c}
+.card-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font:11px/1.4 Arial,sans-serif;color:var(--muted)}
+.notice{margin:28px 0;padding:17px 19px;border-left:4px solid var(--gold);background:#fff9e9;border-radius:0 12px 12px 0;font:13px/1.6 Arial,sans-serif}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin:30px 0;box-shadow:0 5px 16px #3a422010}
+.panel h2{margin-bottom:8px}
+.question{padding:16px 0;border-top:1px solid var(--line)}
+.question:first-of-type{border-top:0}
+.question p{font:700 15px/1.5 Arial,sans-serif;margin:0 0 10px}
+.options{display:grid;gap:7px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fffdf7;font:13px/1.4 Arial,sans-serif}
+.option input{flex:0;min-width:auto;margin-top:2px;accent-color:var(--forest)}
+.feedback{font:12px Arial,sans-serif;margin-top:7px;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.primary,.secondary{border:0;border-radius:10px;padding:11px 16px;font:700 13px Arial,sans-serif}
+.primary{background:var(--forest);color:white}
+.secondary{background:#e9e1cf;color:var(--forest)}
+#score{font:700 14px Arial,sans-serif;color:var(--forest);margin-top:12px}
+.refs{font:13px/1.65 Arial,sans-serif;color:#4f5c50}
+footer{text-align:center;padding:22px;background:#1e3c2c;color:#f5ead2;font:12px Arial,sans-serif}
+@media(max-width:520px){main{padding:20px 13px 45px}.flip-card{height:340px}.plant-art{height:190px}.panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">An Indian Knowledge System Project</div>
+  <h1>The Hidden Library of Tribal Wisdom</h1>
+  <p>Discover documented plant knowledge, explore how communities preserved it, and see how modern research studies plants today.</p>
+</header>
+<main>
+  <section aria-labelledby="collection-title">
+    <div class="section-head">
+      <div><h2 id="collection-title">Interactive Plant Collection</h2><p class="sub">Select any card to turn it over and explore its information.</p></div>
+      <span class="filter-note">10 plant cards · Tap to flip</span>
+    </div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search by plant or botanical name…" aria-label="Search plants">
+    </div>
+    <div class="grid" id="plantGrid"></div>
+  </section>
+
+  <div class="notice"><strong>Important learning note:</strong> These cards describe uses recorded in ethnobotanical literature. A traditional use is not proof that a plant is safe or effective for treating an illness. Do not use plants to self-treat; some can be harmful or interact with medicines. Serious conditions need qualified medical care.</div>
+
+  <section class="panel" id="knowledge">
+    <h2>How Was This Knowledge Preserved?</h2>
+    <p class="sub">Traditional plant knowledge was often shared through family and community learning, oral storytelling, observation and the experience of local healers. Recording it respectfully helps future generations study it while acknowledging the communities who hold it.</p>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>Test Your Tribal Wisdom</h2>
+    <p class="sub">Choose one answer for each question, then select Check Answers.</p>
+    <div id="quizQuestions"></div>
+    <div class="actions"><button class="primary" id="checkQuiz">Check Answers</button><button class="secondary" id="resetQuiz">Reset</button></div>
+    <div id="score" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="references">
+    <h2>References & Acknowledgement</h2>
+    <div class="refs">
+      <p>1. A.K. Pandey, A.K. Patra and P.K. Shukla, <em>The Role of Medicinal Plants in the Health Care and Rural Economy in the Tribals of Satpura Plateau Region of Central India.</em> This ethnobotanical study records plant uses shared by communities including Gond, Bharia and Korku.</p>
+      <p>2. Jagtap et al. (2006), <em>Some unique ethnomedicinal uses of plants used by the Korku tribe of Amravati district of Maharashtra, India.</em></p>
+      <p>3. Ethnobotanical documentation of plants used for snakebite by communities in Paschim Medinipur, West Bengal (2014). Documentation of traditional use does not establish treatment effectiveness.</p>
+      <p><strong>Respect and responsibility:</strong> Tribal knowledge belongs to living communities. Any further documentation or sharing should acknowledge knowledge holders, respect consent and protect community rights.</p>
+    </div>
+  </section>
+</main>
+<footer>Preserving our roots, inspiring our future · Digital learning library</footer>
+<script>
+const plants = [
+ {name:"Kanghi",latin:"Abutilon indicum",symbol:"🌿",traditional:"The Satpura study records local topical use of leaves for ulcers and boils.",research:"Researchers have investigated plant extracts and their chemical constituents; this is not proof of a treatment.",region:"Satpura Plateau documentation"},
+ {name:"Babul",latin:"Acacia nilotica",symbol:"🌳",traditional:"Twigs are recorded as being used as natural toothbrushes in the documented communities.",research:"Studies have examined extracts and compounds, including in relation to oral-health research.",region:"Satpura Plateau documentation"},
+ {name:"Apamarg",latin:"Achyranthes aspera",symbol:"🍃",traditional:"The study records use of twigs in traditional toothache care.",research:"The plant has been investigated for its phytochemicals and other biological properties.",region:"Satpura Plateau documentation"},
+ {name:"Vasaka",latin:"Justicia adhatoda",symbol:"🌱",traditional:"Leaves are recorded in traditional preparations for breathing-related complaints.",research:"Researchers have studied alkaloids and other constituents. Research interest does not establish a safe or effective treatment.",region:"Satpura Plateau documentation"},
+ {name:"Bel",latin:"Aegle marmelos",symbol:"🍈",traditional:"The fruit is recorded in traditional practice for digestive complaints.",research:"The fruit and other plant parts have been investigated for their chemical constituents and biological activity.",region:"Satpura Plateau documentation"},
+ {name:"Aloe vera",latin:"Aloe vera",symbol:"🪴",traditional:"Leaf material is recorded in traditional topical use for skin burns and ulcers.",research:"Aloe compounds have been studied in skin-related research; evidence varies by preparation and use.",region:"Satpura Plateau documentation"},
+ {name:"Kalmegh",latin:"Andrographis paniculata",symbol:"🌿",traditional:"The study records traditional use in fever-related practices.",research:"Andrographolide, a plant compound, has been widely studied in laboratory and other research.",region:"Satpura Plateau documentation"},
+ {name:"Neem",latin:"Azadirachta indica",symbol:"🌳",traditional:"Neem is recorded in traditional skin-care and oral-hygiene practices; tender twigs were also used as toothbrushes.",research:"Neem contains several studied compounds. Concentrated products may have safety concerns and are not interchangeable with ordinary traditional practices.",region:"Satpura Plateau documentation"},
+ {name:"Brahmi*",latin:"Centella asiatica",symbol:"🍀",traditional:"The source records this plant under the name Bramhi in memory-related traditional practices.",research:"Centella compounds have been studied in several areas, but research does not prove that it improves memory in every person.",region:"Satpura Plateau documentation"},
+ {name:"Shatavari",latin:"Asparagus racemosus",symbol:"🌾",traditional:"Roots are recorded in traditional practices associated with strength and lactation.",research:"Researchers have studied steroidal saponins and other plant constituents; this does not establish a medical benefit.",region:"Satpura Plateau documentation"}
+];
+const grid=document.getElementById('plantGrid');
+function makeCard(p,i){
+ const card=document.createElement('article'); card.className='flip-card'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-label',`Flip ${p.name} plant card`);
+ card.innerHTML=`<div class="flip-inner"><div class="face front"><div class="plant-art"><span class="plant-number">PLANT ${String(i+1).padStart(2,'0')}</span><span class="plant-symbol" aria-hidden="true">${p.symbol}</span></div><div class="front-info"><h3>${p.name}</h3><div class="latin">${p.latin}</div><div class="tap">Tap to discover ↻</div></div></div><div class="face back"><span class="tag">TRADITION & RESEARCH</span><h3>${p.name}</h3><div class="latin">${p.latin}</div><p><strong>Documented traditional knowledge</strong><br>${p.traditional}</p><p><strong>Modern research</strong><br>${p.research}</p><div class="card-bottom"><strong>Source context:</strong> ${p.region}<br> *Name can vary by region; botanical name is included for clarity.</div></div></div>`;
+ const flip=()=>card.classList.toggle('flipped');
+ card.addEventListener('click',flip);
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+ return card;
+}
+function renderPlants(list){grid.innerHTML='';list.forEach(p=>grid.appendChild(makeCard(p,plants.indexOf(p))));if(!list.length)grid.innerHTML='<p class="sub">No plants found. Try another search.</p>'}
+renderPlants(plants);
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();renderPlants(plants.filter(p=>(p.name+' '+p.latin).toLowerCase().includes(q)))});
+
+const questions=[
+ {q:"What is the botanical name of Neem?",o:["Aloe vera","Azadirachta indica","Aegle marmelos","Abutilon indicum"],a:1},
+ {q:"Which plant's twigs were recorded as natural toothbrushes?",o:["Babul","Bel","Kanghi","Shatavari"],a:0},
+ {q:"What is the botanical name of Bel?",o:["Centella asiatica","Justicia adhatoda","Aegle marmelos","Andrographis paniculata"],a:2},
+ {q:"Which plant is associated with the name Vasaka in this collection?",o:["Neem","Justicia adhatoda","Aloe vera","Acacia nilotica"],a:1},
+ {q:"Which plant is also known as Gwarpatha in the source study?",o:["Kalmegh","Brahmi","Aloe vera","Apamarg"],a:2},
+ {q:"Andrographolide is a compound studied in which plant?",o:["Kalmegh","Babul","Bel","Kanghi"],a:0},
+ {q:"Which botanical name is used for Brahmi* in this collection?",o:["Centella asiatica","Azadirachta indica","Asparagus racemosus","Abutilon indicum"],a:0},
+ {q:"Which is a responsible way to connect traditional knowledge with modern science?",o:["Assume every traditional use is proven","Avoid recording sources","Investigate compounds and test safety and effectiveness","Use plants instead of medical care"],a:2},
+ {q:"How was traditional plant knowledge often passed across generations?",o:["Only through printed textbooks","Through oral traditions and community learning","Only through websites","Only through laboratories"],a:1},
+ {q:"Does a documented traditional use automatically prove a plant is safe and effective?",o:["Yes, always","No, it needs careful scientific evaluation"],a:1}
+];
+const qBox=document.getElementById('quizQuestions');
+questions.forEach((q,i)=>{
+ const section=document.createElement('div');section.className='question';
+ section.innerHTML=`<p>${i+1}. ${q.q}</p><div class="options">${q.o.map((op,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${op}</span></label>`).join('')}</div><div class="feedback" id="fb${i}"></div>`;
+ qBox.appendChild(section);
+});
+document.getElementById('checkQuiz').addEventListener('click',()=>{
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);const fb=document.getElementById(`fb${i}`);if(chosen){answered++;if(Number(chosen.value)===q.a){score++;fb.textContent='Correct';fb.style.color='#2f6b3c'}else{fb.textContent='Not quite. Correct answer: '+q.o[q.a];fb.style.color='#9a552e'}}else{fb.textContent='Not answered. Correct answer: '+q.o[q.a];fb.style.color='#9a552e'}});
+ document.getElementById('score').textContent=`Your score: ${score}/${questions.length} · Answered: ${answered}/${questions.length}`;
+});
+document.getElementById('resetQuiz').addEventListener('click',()=>{document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>x.textContent='');document.getElementById('score').textContent='';});
+</script>
+</body>
+</html>
